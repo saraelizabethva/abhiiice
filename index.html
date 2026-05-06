@@ -858,7 +858,10 @@
   }
   .nav-links a:hover::after { width: 100%; }
 
-  /* RESPONSIVE */
+  .mobile-menu-btn { display: none; }
+  .mobile-nav { display: none; }
+
+  /* RESPONSIVE — TABLET */
   @media (max-width: 900px) {
     nav { padding: 1.2rem 1.5rem; }
     .nav-links { gap: 1.5rem; }
@@ -871,12 +874,120 @@
     .contact-section { grid-template-columns: 1fr; padding: 5rem 1.5rem; }
     .arasur-block { aspect-ratio: 16/9; }
     footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+    .stat-strip { margin: 0 1.5rem; grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-top: 1px solid rgba(196,160,80,0.2); }
+    .stat-item:nth-child(4) { border-top: 1px solid rgba(196,160,80,0.2); }
+    .section-number { font-size: 5rem; top: 2rem; right: 1.5rem; }
+    .hero-portrait { display: none; }
+    .arasur-overlay { padding: 2rem; }
   }
 
+  /* RESPONSIVE — MOBILE */
   @media (max-width: 600px) {
+    nav { padding: 1rem 1.2rem; }
     .nav-links { display: none; }
-    .acting-grid { grid-template-columns: 1fr; }
+
+    /* Mobile hamburger menu */
+    .mobile-menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .mobile-menu-btn span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--cream-dim);
+      transition: all 0.3s;
+    }
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10,9,6,0.97);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+    .mobile-nav.open { transform: translateX(0); }
+    .mobile-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+    .mobile-nav a:hover { color: var(--red); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--cream-dim);
+      cursor: pointer;
+      letter-spacing: 0.15em;
+      background: none;
+      border: none;
+    }
+
+    .mobile-menu-btn { display: flex; }
+    .mobile-nav { display: flex; }
+
+    .hero { padding: 0 1.2rem 3.5rem; }
+    .hero-title { font-size: clamp(3.5rem, 18vw, 5rem); }
+    .hero-sub { font-size: 0.95rem; }
+    .hero-scroll { display: none; }
+
+    section { padding: 4rem 1.2rem; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-text h2 { font-size: 2.2rem; }
+    .about-text p { font-size: 1rem; }
+    .about-image { max-height: 320px; }
+
+    .stat-strip { 
+      margin: 0 1.2rem; 
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat-num { font-size: 2.2rem; }
+    .stat-item { padding: 1.2rem; }
+
+    .films-header h2 { font-size: 2rem; }
+    .arasur-block { aspect-ratio: 4/3; }
+    .arasur-title { font-size: clamp(2.5rem, 14vw, 4rem); }
+    .arasur-overlay { padding: 1.5rem; }
     .arasur-frames { grid-template-columns: 1fr; }
+
+    .indie-grid, .writing-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .acting-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    .indie-card { aspect-ratio: 3/2; }
+    .writing-card { aspect-ratio: 3/2; }
+    .acting-card { aspect-ratio: 3/2; }
+
+    .indie-card-title { font-size: 1.8rem; }
+    .writing-card-title { font-size: 1.6rem; }
+    .acting-card-title { font-size: 1.3rem; }
+
+    .section-number { display: none; }
+    .filmstrip { display: none; }
+
+    .contact-section { padding: 4rem 1.2rem; gap: 3rem; }
+    .contact-left h2 { font-size: 2.5rem; }
+
+    .divider { margin: 0 1.2rem; }
+
+    footer { padding: 1.5rem 1.2rem; }
+
+    /* Disable cursor glow on touch */
+    .cursor-glow { display: none; }
   }
 </style>
 </head>
@@ -893,7 +1004,20 @@
     <li><a href="#acting">Acting</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <div class="mobile-menu-btn" id="menuBtn" onclick="document.getElementById('mobileNav').classList.add('open')">
+    <span></span><span></span><span></span>
+  </div>
 </nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="document.getElementById('mobileNav').classList.remove('open')">✕ CLOSE</button>
+  <a href="#about" onclick="document.getElementById('mobileNav').classList.remove('open')">About</a>
+  <a href="#films" onclick="document.getElementById('mobileNav').classList.remove('open')">Films</a>
+  <a href="#writing" onclick="document.getElementById('mobileNav').classList.remove('open')">Writing</a>
+  <a href="#acting" onclick="document.getElementById('mobileNav').classList.remove('open')">Acting</a>
+  <a href="#contact" onclick="document.getElementById('mobileNav').classList.remove('open')">Contact</a>
+</div>
 
 <!-- HERO -->
 <div class="hero">
@@ -1082,6 +1206,7 @@
         <p class="acting-card-role">Actor</p>
         <h3 class="acting-card-title">Double Shift</h3>
         <p style="font-family:'Crimson Pro',serif; font-style:italic; font-size:0.8rem; color:var(--cream-dim); margin-top:0.3rem;">Gaming night turns into fourth-wall chaos.</p>
+        <a class="watch-link" href="https://www.instagram.com/reel/DVoJ-DAku54/?igsh=MWlrbTdmYXZmamxnbQ==" target="_blank">▶ Watch</a>
       </div>
     </div>
 
