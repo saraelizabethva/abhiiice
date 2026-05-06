@@ -21,5 +21,3 @@ and acting appearances.
 - Instagram: [@abhiiice](https://www.instagram.com/abhiiice)
 - Email: abhiiice4@gmail.com
 
-## Built by
-Designed and developed by [@saraelizabethva](https://github.com/saraelizabethva)
